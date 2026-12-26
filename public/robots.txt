@@ -1,0 +1,17 @@
+# Share-card crawlers need the signed /s/ page and the /api/og.png image.
+User-agent: Twitterbot
+Allow: /s/
+Allow: /api/og
+Allow: /api/card/
+Allow: /api/share
+
+User-agent: facebookexternalhit
+Allow: /s/
+Allow: /api/og
+Allow: /api/card/
+Allow: /api/share
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/admin

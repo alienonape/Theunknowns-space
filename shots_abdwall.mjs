@@ -1,0 +1,34 @@
+import puppeteer from "puppeteer-core";
+import fs from "fs";
+const OUT = process.argv[2] || "/workspace/abdink_frames/wall_check/"; fs.mkdirSync(OUT, { recursive: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const browser = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: "new", args: ["--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--force-dark-mode"] });
+const errors = [], bad = [];
+const p = await browser.newPage();
+await p.setViewport({ width: 1920, height: 1080 });
+p.on("pageerror", (e) => errors.push("page " + String(e)));
+p.on("response", (r) => { if (r.status() >= 400) bad.push(r.status() + " " + r.url()); });
+await p.goto("http://127.0.0.1:5198/", { waitUntil: "networkidle2", timeout: 120000 });
+await p.evaluate(() => localStorage.clear());
+await p.reload({ waitUntil: "networkidle2", timeout: 120000 });
+for (let i = 0; i < 160; i++) { if (await p.evaluate(() => window.__world?.avatar === "ready")) break; await sleep(500); }
+await p.evaluate(() => { [...document.querySelectorAll("button")].find((x) => /Skip the doorway/.test(x.textContent || ""))?.click(); });
+await sleep(800);
+await p.evaluate(() => { const w = window.__world; w.running = false; cancelAnimationFrame(w.raf); });
+await sleep(4000);
+const shot = async (name, pos, look) => {
+  await p.evaluate((pos, look) => { const w = window.__world; const c = w.camera; c.position.set(...pos); c.lookAt(...look); c.updateMatrixWorld(); w.draw(); w.draw(); }, pos, look);
+  await sleep(600);
+  await p.evaluate(() => window.__world.draw());
+  await p.screenshot({ path: OUT + name + ".png" });
+};
+await shot("back", [-29.4, 1.9, -1.2], [-29.4, 2.0, -7.4]);
+await shot("left_wall_street", [-30.5, 1.9, -3.6], [-24.4, 2.0, -3.6]);
+await shot("right_wall_outer", [-28.3, 1.9, -3.6], [-34.4, 2.0, -3.6]);
+await shot("street_front", [-29.0, 1.9, -2.6], [-24.4, 2.0, -0.6]);
+await shot("street_back", [-28.5, 1.9, -4.5], [-24.4, 2.0, -6.6]);
+await shot("outer_front", [-30.0, 1.9, -2.8], [-34.4, 2.0, -1.5]);
+await shot("street_front2", [-26.6, 2.0, -0.3], [-24.4, 2.0, -0.3]);
+await shot("front", [-29.4, 1.9, -5.5], [-29.4, 2.0, 0.3]);
+console.log("errors", errors.slice(0, 5), "bad", bad.slice(0, 10));
+await browser.close();

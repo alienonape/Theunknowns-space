@@ -1,0 +1,118 @@
+{
+ "_note": "Nov 11 2026: $3.50-$5.00 band. 25c/play, 5 tickets/pass, 1 ticket/run, whole-run scoring, paid Continues count as plays, streak ticket on the 4th dry paid play with carry-over, daily ladder x1.05 per ticket in 24 h, no weekly limit, hidden 33/wallet cap. Data: 1500 real-engine runs x 8 lives per tier per game (shared/skill-bots.mjs). Levels Top=pro, Skilled=elite, Average=strong (owner baseline), Casual=skilled; habit Continues Top 60%/max5, Skilled 60%/4, Average 50%/3, Casual 40%/2. Spend per pass = paid plays between passes (carry-over attributed to the pass it pays for).",
+ "cfg": {
+  "bases": {
+   "stack": 62,
+   "pilot": 27,
+   "orbit": 25,
+   "beam": 65,
+   "flip": 68
+  },
+  "m": 1.05,
+  "N": 4,
+  "step": 1
+ },
+ "lines": {
+  "stack": [
+   62,
+   65,
+   68,
+   72,
+   75
+  ],
+  "pilot": [
+   27,
+   28,
+   30,
+   31,
+   33
+  ],
+  "orbit": [
+   25,
+   26,
+   28,
+   29,
+   30
+  ],
+  "beam": [
+   65,
+   68,
+   72,
+   75,
+   79
+  ],
+  "flip": [
+   68,
+   71,
+   75,
+   79,
+   83
+  ]
+ },
+ "levels": {
+  "Top": {
+   "mean": 3.8,
+   "p90": 4.75,
+   "max": 5,
+   "firstMean": 3.77,
+   "playsPerTicket": 3.05,
+   "streakShare": 7,
+   "efficientMean": 2.47,
+   "win": {
+    "stack": 91,
+    "pilot": 65,
+    "orbit": 88,
+    "beam": 94,
+    "flip": 54
+   }
+  },
+  "Skilled": {
+   "mean": 4.01,
+   "p90": 4.75,
+   "max": 5,
+   "firstMean": 4.01,
+   "playsPerTicket": 3.21,
+   "streakShare": 8,
+   "efficientMean": 2.68,
+   "win": {
+    "stack": 78,
+    "pilot": 71,
+    "orbit": 73,
+    "beam": 80,
+    "flip": 57
+   }
+  },
+  "Average": {
+   "mean": 4.33,
+   "p90": 5,
+   "max": 5,
+   "firstMean": 4.36,
+   "playsPerTicket": 3.48,
+   "streakShare": 27,
+   "efficientMean": 3.38,
+   "win": {
+    "stack": 51,
+    "pilot": 61,
+    "orbit": 51,
+    "beam": 51,
+    "flip": 56
+   }
+  },
+  "Casual": {
+   "mean": 4.74,
+   "p90": 5,
+   "max": 5,
+   "firstMean": 4.83,
+   "playsPerTicket": 3.83,
+   "streakShare": 73,
+   "efficientMean": 4.38,
+   "win": {
+    "stack": 37,
+    "pilot": 40,
+    "orbit": 38,
+    "beam": 37,
+    "flip": 52
+   }
+  }
+ }
+}

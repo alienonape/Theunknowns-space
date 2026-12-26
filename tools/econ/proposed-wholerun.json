@@ -1,0 +1,125 @@
+{
+ "_note": "PROPOSAL (Nov 11 2026), whole-run scoring; built into the local preview source, NOT deployed. Levels: Top=pro, Skilled=elite, Average=strong, Casual=skilled bots; habit continues Top 60%/max5, Skilled 60%/4, Average 50%/3, Casual 40%/2. Pity: every paid play (start + Continue) counts; extra plays past 6 carry over.",
+ "cfg": {
+  "bases": {
+   "stack": 84,
+   "pilot": 20,
+   "orbit": 31,
+   "beam": 99,
+   "flip": 62
+  },
+  "m": 1.4,
+  "N": 6
+ },
+ "lines": {
+  "stack": [
+   84,
+   118,
+   165,
+   230,
+   323
+  ],
+  "pilot": [
+   20,
+   28,
+   39,
+   55,
+   77
+  ],
+  "orbit": [
+   31,
+   43,
+   61,
+   85,
+   119
+  ],
+  "beam": [
+   99,
+   139,
+   194,
+   272,
+   380
+  ],
+  "flip": [
+   62,
+   87,
+   122,
+   170,
+   238
+  ]
+ },
+ "levels": {
+  "Top": {
+   "med": [
+    5.75,
+    5.75
+   ],
+   "p90": [
+    7,
+    7
+   ],
+   "perTicket": 5.060498409438068,
+   "win": {
+    "stack": 16.8,
+    "pilot": 22.8,
+    "orbit": 24.8,
+    "beam": 18.8,
+    "flip": 15.6
+   }
+  },
+  "Skilled": {
+   "med": [
+    6,
+    6.25
+   ],
+   "p90": [
+    7.25,
+    7.25
+   ],
+   "perTicket": 5.1960028757155445,
+   "win": {
+    "stack": 15,
+    "pilot": 30.3,
+    "orbit": 19,
+    "beam": 13.7,
+    "flip": 18.3
+   }
+  },
+  "Average": {
+   "med": [
+    6.25,
+    6.25
+   ],
+   "p90": [
+    7.5,
+    7.5
+   ],
+   "perTicket": 5.1977008096278,
+   "win": {
+    "stack": 12.6,
+    "pilot": 33.4,
+    "orbit": 14.1,
+    "beam": 11.8,
+    "flip": 24.2
+   }
+  },
+  "Casual": {
+   "med": [
+    6.5,
+    6.5
+   ],
+   "p90": [
+    7.5,
+    7.5
+   ],
+   "perTicket": 5.132845873045813,
+   "win": {
+    "stack": 12.4,
+    "pilot": 25,
+    "orbit": 12.7,
+    "beam": 12.3,
+    "flip": 35
+   }
+  }
+ }
+}

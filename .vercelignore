@@ -1,0 +1,8 @@
+.admin.env
+.env.local
+.env
+tools/admin-wallet-build/node_modules
+tests_pw
+.admin.prod.env
+tools/wc-build/node_modules
+

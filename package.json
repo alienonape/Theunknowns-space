@@ -1,0 +1,35 @@
+{
+  "name": "the-unknowns",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 4741 --strictPort",
+    "build": "tsc --noEmit && vite build && ADMIN_ENTRY=1 vite build && node scripts/strip-public-admin.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port 4741 --strictPort",
+    "test:contracts": "forge test --gas-report -vv",
+    "test:signal": "node --test --test-concurrency=1 api/_lib/pass-send.test.mjs api/_lib/pass-cap.test.mjs api/_lib/pass-cap-kv.test.mjs api/_lib/signal-core.test.mjs api/_lib/signal-serverless.test.mjs api/_lib/arcade.test.mjs api/_lib/arcade-kv.test.mjs api/_lib/arcade-continue.test.mjs api/_lib/pay.test.mjs api/_lib/claims-admin.test.mjs api/_lib/admin-xbinds.test.mjs api/_lib/admin-credits.test.mjs api/_lib/admin-credits-kv.test.mjs api/_lib/admin-nimda.test.mjs api/_lib/ratelimit-mem.test.mjs api/_lib/passes.test.mjs api/_lib/gate.test.mjs api/_lib/continue-quote.test.mjs api/_lib/tickets.test.mjs api/_lib/continue-coin.test.mjs shared/wallet-guard.test.mjs api/_lib/gift.test.mjs api/_lib/admin-store-kv.test.mjs api/_lib/passno-backfill.test.mjs api/_lib/stats.test.mjs api/_lib/collab-rosters.test.mjs api/_lib/key-ns.test.mjs api/_lib/board-core.test.mjs api/_lib/pass-share.test.mjs api/_lib/share-og.test.mjs api/_lib/pretend-pay.test.mjs api/_lib/test-player.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/press-start-2p": "^5.2.7",
+    "@fontsource/silkscreen": "^5.2.8",
+    "@metamask/sdk": "^0.34.0",
+    "@noble/curves": "^1.9.7",
+    "@noble/hashes": "^1.8.0",
+    "@types/three": "^0.170.0",
+    "@vercel/blob": "^2.9.0",
+    "@vercel/og": "^0.6.8",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.1.0",
+    "javascript-obfuscator": "^4.2.2",
+    "puppeteer-core": "^24.29.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12"
+  }
+}

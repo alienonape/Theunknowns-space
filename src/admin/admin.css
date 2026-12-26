@@ -1,0 +1,91 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #07060c; color: #e8f2ef; font: 15px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; }
+.adm { max-width: 1100px; margin: 0 auto; padding: 16px 14px 60px; }
+.adm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.adm-head h1 { font-size: 20px; margin: 0; flex: 1 1 auto; }
+.tag { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; padding: 2px 8px; border: 1px solid #21e6a1; color: #21e6a1; border-radius: 99px; }
+.who { font-family: ui-monospace, monospace; font-size: 13px; color: #9fd; }
+.card { background: #100f18; border: 1px solid #262436; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.card h2 { font-size: 16px; margin: 0 0 8px; }
+.login { max-width: 460px; margin: 40px auto; }
+.login-btns { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+.btn { display: inline-flex; align-items: center; gap: 8px; background: #1b1a28; color: #e8f2ef; border: 1px solid #3a3850; border-radius: 9px; padding: 10px 14px; font: inherit; cursor: pointer; min-height: 44px; }
+.btn.primary { background: #21e6a1; color: #04130d; border-color: #21e6a1; font-weight: 600; }
+.btn.tiny { padding: 6px 10px; min-height: 34px; font-size: 13px; }
+.btn:disabled { opacity: .55; cursor: default; }
+.linkish { background: none; border: 0; color: #9ab; text-decoration: underline; font: inherit; font-size: 13px; padding: 4px 0; cursor: pointer; }
+.dim { color: #9aa3b5; font-size: 13px; }
+.err { color: #ff8a8a; }
+.warn { background: #2a2210; border: 1px solid #6b5413; padding: 8px 12px; border-radius: 8px; font-size: 13px; }
+.note { background: #0f2a20; border: 1px solid #1d6b4f; padding: 8px 12px; border-radius: 8px; }
+label { display: block; font-size: 13px; color: #b9c2d0; margin: 8px 0; }
+label.inline { display: flex; align-items: center; gap: 8px; }
+input, textarea { display: block; width: 100%; margin-top: 4px; background: #0a0912; color: #e8f2ef; border: 1px solid #333048; border-radius: 8px; padding: 9px 10px; font: 14px ui-monospace, monospace; }
+input[type="checkbox"] { width: auto; display: inline-block; margin: 0; }
+input[type="file"] { font: 13px system-ui; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid2 .card { margin-bottom: 0; }
+.grid2 { margin-bottom: 14px; }
+.tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
+.tbl th, .tbl td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #222033; vertical-align: top; }
+.tbl th { color: #8f98aa; font-weight: 500; }
+.tbl .detail { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-word; }
+.nowrap { white-space: nowrap; }
+.sw { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+code { font-size: 12px; background: #1b1a28; padding: 1px 5px; border-radius: 4px; }
+@media (max-width: 720px) {
+  .grid2, .row2 { grid-template-columns: 1fr; }
+  .adm-head h1 { font-size: 17px; flex-basis: 100%; }
+  .login { margin: 16px auto; }
+}
+
+/* stats panel */
+.stats-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.stats-head h2 { margin: 0; flex: 1 1 auto; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.kpi { background: #0a0912; border: 1px solid #262436; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.kpi b { font-size: 22px; color: #21e6a1; font-variant-numeric: tabular-nums; }
+.kpi span { font-size: 13px; color: #e8f2ef; }
+.kpi small { font-size: 11.5px; color: #9aa3b5; line-height: 1.35; }
+.stats .tbl { margin-bottom: 10px; }
+.stats .tbl td, .stats .tbl th { font-variant-numeric: tabular-nums; }
+.stats tr.today td { color: #fff; }
+.stats tr.total td { border-top: 1px solid #3a3850; font-weight: 600; }
+
+/* Wallets & Collabs + X links */
+.collabs h3 { font-size: 15px; margin: 18px 0 8px; }
+.collabs h4 { font-size: 13px; margin: 10px 0 6px; color: #c5cde0; }
+.collabs .kpis { margin-top: 10px; }
+.collabs .kpi.over b, .collabs tr.over td, .tbl tr.over td { color: #ff8a8a; }
+.collabs .kpi.over { border-color: #6b2a2a; }
+.pool-edit input { margin-top: 6px; max-width: 120px; }
+.collabs-lists, .entry-form, .commit-form, .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; align-items: end; margin: 10px 0; }
+.inline-row, .xlinks-search { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.export-row { margin: 8px 0 10px; }
+.collabs select { display: block; width: 100%; margin-top: 4px; background: #0a0912; color: #e8f2ef; border: 1px solid #333048; border-radius: 8px; padding: 9px 10px; font: 14px ui-monospace, monospace; }
+.xlinks-search label { flex: 1 1 240px; margin: 0; }
+.xlinks-confirm { max-width: 360px; }
+.xlinks-confirm p { margin: 0 0 8px; font-size: 13px; }
+@media (max-width: 720px) {
+  .collabs-lists, .entry-form, .commit-form, .filters { grid-template-columns: 1fr; }
+}
+
+.xlinks-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.xlink-card { background: #0a0912; border: 1px solid #262436; border-radius: 10px; padding: 12px; }
+.xlink-head { margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.xlink-xid { font-family: ui-monospace, monospace; font-size: 11px; word-break: break-all; margin: 0 0 8px; }
+.xlink-card .xlinks-confirm { max-width: 100%; margin-top: 8px; }
+.xlink-card .btn.tiny { margin-top: 4px; }
+
+.admin-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+[data-testid=passes-table] td { vertical-align: top; font-size: 13px; }
+
+/* Gift credits */
+.gift-amounts { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin: 10px 0; }
+.gift-amounts .btn.tiny { min-width: 48px; min-height: 40px; font-size: 15px; }
+.gift-custom { flex: 1 1 110px; max-width: 160px; margin: 0; }
+.gift-addr { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; }
+.linkish { background: none; border: 0; color: inherit; text-decoration: underline dotted; cursor: pointer; padding: 0; font: inherit; }

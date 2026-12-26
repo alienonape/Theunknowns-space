@@ -1,0 +1,8 @@
+{
+  "_note": "PROPOSAL ONLY (Nov 11 2026). Not applied. Real engine + skill bots (tools/econ/recal.mjs, sim_tier.mjs). Human level -> bot tier: Casual=skilled, Average=strong, Skilled=elite, Top=pro (anchor: owner = average, 45 floors / 781 pts over 2 lives on 2nd Stack try). Targets: average ~$5, casual and unlucky p90 <= $7.50.",
+  "recommended": "A",
+  "A": { "pity": 5, "firstTicketLine": { "stack": 56, "pilot": 29, "orbit": 24, "beam": 61, "flip": 70 } },
+  "B": { "pity": 5, "firstTicketLine": { "stack": 61, "pilot": 35, "orbit": 27, "beam": 66, "flip": 74 } },
+  "C": { "pity": 6, "firstTicketLine": { "stack": 53, "pilot": 26, "orbit": 22, "beam": 58, "flip": 67 } },
+  "unchanged": { "pricePerPlayUsd": 0.25, "maxTicketsPerRun": 1, "ladder": 1.25, "ticketsPerPass": 5, "passesPerWeek": 2, "hiddenCap": true }
+}

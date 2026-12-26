@@ -1,0 +1,4 @@
+0 0.858 {"bases":{"stack":66,"pilot":28,"orbit":26,"beam":69,"flip":68},"m":1.4,"N":4,"step":5} Top 3.68/4.75 Skilled 3.86/4.75 Average 4.32/5 Casual 4.73/5
+1 0.849 {"bases":{"stack":66,"pilot":28,"orbit":27,"beam":69,"flip":68},"m":1.4,"N":4,"step":5} Top 3.69/4.75 Skilled 3.88/4.75 Average 4.34/5 Casual 4.74/5
+2 0.846 {"bases":{"stack":66,"pilot":28,"orbit":28,"beam":69,"flip":68},"m":1.4,"N":4,"step":5} Top 3.70/4.75 Skilled 3.90/4.75 Average 4.35/5 Casual 4.74/5
+3 0.846 {"bases":{"stack":66,"pilot":28,"orbit":28,"beam":69,"flip":68},"m":1.4,"N":4,"step":5} Top 3.70/4.75 Skilled 3.90/4.75 Average 4.35/5 Casual 4.74/5

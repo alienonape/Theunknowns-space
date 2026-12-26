@@ -1,0 +1,9 @@
+{
+  "_note": "PROPOSAL ONLY (Nov 11 2026), not applied or deployed. Real engine + skill bots (recal.mjs, tight2.mjs, tight_final.mjs). Levels: Top=pro bot, Skilled=elite, Average=strong, Casual=skilled. Pending with it: result card text 'No ticket this run. Each life counts on its own.'",
+  "pricePerPlayUsd": 0.25, "ticketsPerPass": 5, "maxTicketsPerRun": 1, "passesPerWeek": 2, "hiddenCap": true, "perLifeScoring": true,
+  "firstTicketLine": { "stack": 74, "pilot": 32, "orbit": 31, "beam": 78, "flip": 69 },
+  "ladderMult": 1.4,
+  "pityDryPaidPlays": 6,
+  "lines": { "stack": [74,104,145,203,284], "pilot": [32,45,63,88,123], "orbit": [31,43,61,85,119], "beam": [78,109,153,214,300], "flip": [69,97,135,189,265] },
+  "usdPerPass": { "Top": [5.00, 6.00], "Skilled": [5.75, 7.25], "Average": [6.50, 7.50], "Casual": [7.00, 7.50] }
+}

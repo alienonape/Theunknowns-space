@@ -1,0 +1,8 @@
+{"L":1,"p":0.25,"m":1.15,"err":1.424,"bases":{"stack":70,"pilot":18,"orbit":25,"beam":78,"flip":60},"r":{"Top":[4.15,5],"Skilled":[4.31,5.25],"Average":[4.33,5],"Casual":[4.46,5]},"minAny":2.98}
+{"L":1,"p":0.3,"m":1.15,"err":1.557,"bases":{"stack":72,"pilot":19,"orbit":28,"beam":81,"flip":61},"r":{"Top":[4.24,5.25],"Skilled":[4.4,5.25],"Average":[4.41,5],"Casual":[4.53,5]},"minAny":3.08}
+{"L":1,"p":0.3,"m":1.1,"err":1.574,"bases":{"stack":72,"pilot":19,"orbit":28,"beam":81,"flip":61},"r":{"Top":[4.03,5],"Skilled":[4.27,5.25],"Average":[4.33,5],"Casual":[4.5,5]},"minAny":2.79}
+{"L":2,"p":0.05,"m":1.15,"err":1.584,"bases":{"stack":78,"pilot":19,"orbit":25,"beam":90,"flip":59},"r":{"Top":[4.27,5.25],"Skilled":[4.4,5.25],"Average":[4.37,5],"Casual":[4.47,5]},"minAny":3.12}
+{"L":1,"p":0.2,"m":1.15,"err":1.587,"bases":{"stack":68,"pilot":17,"orbit":24,"beam":75,"flip":59},"r":{"Top":[4.09,5],"Skilled":[4.24,5],"Average":[4.25,5],"Casual":[4.4,5]},"minAny":2.92}
+{"L":1,"p":0.35,"m":1.1,"err":1.592,"bases":{"stack":74,"pilot":21,"orbit":30,"beam":84,"flip":62},"r":{"Top":[4.14,5],"Skilled":[4.36,5.25],"Average":[4.43,5.25],"Casual":[4.58,5.25]},"minAny":2.89}
+{"L":1,"p":0.2,"m":1.2,"err":1.621,"bases":{"stack":68,"pilot":17,"orbit":24,"beam":75,"flip":59},"r":{"Top":[4.25,5.25],"Skilled":[4.35,5.25],"Average":[4.32,5],"Casual":[4.42,5]},"minAny":3.15}
+{"L":1,"p":0.25,"m":1.2,"err":1.667,"bases":{"stack":70,"pilot":18,"orbit":25,"beam":78,"flip":60},"r":{"Top":[4.31,5.25],"Skilled":[4.41,5.25],"Average":[4.39,5],"Casual":[4.48,5]},"minAny":3.22}

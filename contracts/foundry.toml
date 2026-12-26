@@ -1,0 +1,15 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc = "0.8.24"
+optimizer = true
+optimizer_runs = 200
+evm_version = "cancun"
+
+[rpc_endpoints]
+apechain = "${APECHAIN_RPC_URL}"
+
+# This profile is documentation only. Do not broadcast from CI or from this repo.
+[profile.apechain]
+eth_rpc_url = "${APECHAIN_RPC_URL}"

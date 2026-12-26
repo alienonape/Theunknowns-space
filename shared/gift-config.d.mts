@@ -1,0 +1,9 @@
+export declare const GIFT_MAX: number;
+export declare const GIFT_DEFAULT: number;
+export declare const GIFT_QUICK: number[];
+export declare const GIFT_DEFAULT_NOTE: string;
+export declare const GIFT_NOTE_MAX: number;
+export declare const GIFT_REPEAT_MS: number;
+export declare const GIFT_DAILY_MAX: number;
+export declare const GIFT_NOTICE_MS: number;
+export declare const GIFT_SOURCE: string;

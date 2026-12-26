@@ -1,0 +1,420 @@
+let ctx: AudioContext | null = null;
+export let arcadeMuted = false;
+export function setArcadeMuted(m: boolean) {
+  arcadeMuted = m;
+  // keep beds alive but silent when muted so unmute resumes seamlessly
+  if (floorBed) floorBed.gain.gain.setTargetAtTime(m ? 0 : 1, ac()?.currentTime || 0, 0.05);
+  if (gameBed) gameBed.gain.gain.setTargetAtTime(m ? 0 : 1, ac()?.currentTime || 0, 0.05);
+}
+function ac(): AudioContext | null {
+  try {
+    if (!ctx) ctx = new AudioContext();
+    if (ctx.state === "suspended") ctx.resume().catch(() => undefined);
+    return ctx;
+  } catch {
+    return null;
+  }
+}
+function tone(freq: number, dur: number, type: OscillatorType = "square", vol = 0.06, slide = 0) {
+  if (arcadeMuted) return;
+  const a = ac();
+  if (!a) return;
+  const t = a.currentTime;
+  const o = a.createOscillator();
+  const g = a.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t);
+  if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, freq + slide), t + dur);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g);
+  g.connect(a.destination);
+  o.start(t);
+  o.stop(t + dur + 0.02);
+}
+export const sfx = {
+  unlock: () => ac(),
+  coin: (n = 0) => { tone(660 + Math.min(n, 12) * 40, 0.07); setTimeout(() => tone(990 + Math.min(n, 12) * 40, 0.08), 50); },
+  jump: () => tone(300, 0.12, "square", 0.05, 400),
+  dash: () => tone(180, 0.15, "sawtooth", 0.05, 500),
+  close: () => tone(1200, 0.05, "triangle", 0.05),
+  perfect: (n = 0) => { tone(523 + n * 30, 0.06); setTimeout(() => tone(784 + n * 30, 0.06), 60); setTimeout(() => tone(1046 + n * 30, 0.1), 120); },
+  place: () => tone(220, 0.06, "square", 0.05),
+  hit: () => tone(120, 0.25, "sawtooth", 0.08, -60),
+  die: () => { tone(400, 0.5, "sawtooth", 0.08, -340); },
+  thrust: () => tone(140, 0.05, "triangle", 0.04, 60),
+  gate: (n = 0) => tone(500 + Math.min(n, 15) * 25, 0.06, "square", 0.045),
+  revive: () => { [392, 523, 659, 784].forEach((f, i) => setTimeout(() => tone(f, 0.09), i * 70)); },
+  tick: () => tone(880, 0.03, "square", 0.03),
+};
+
+/* ---------------- walk-in hype layer: coin insert, attract (event SFX only) ---------------- */
+function noise(dur: number, vol = 0.05, freq = 3000, q = 6, delay = 0) {
+  if (arcadeMuted) return;
+  const a = ac();
+  if (!a) return;
+  const t = a.currentTime + delay;
+  const len = Math.max(1, Math.floor(a.sampleRate * dur));
+  const buf = a.createBuffer(1, len, a.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i += 1) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  const src = a.createBufferSource();
+  src.buffer = buf;
+  const f = a.createBiquadFilter();
+  f.type = "bandpass";
+  f.frequency.value = freq;
+  f.Q.value = q;
+  const g = a.createGain();
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(f);
+  f.connect(g);
+  g.connect(a.destination);
+  src.start(t);
+}
+const later = (ms: number, fn: () => void) => setTimeout(fn, ms);
+
+export const hype = {
+  /** coin falls in: metallic clink, short roll down the chute, thunk, then credit chime */
+  coinInsert: () => {
+    noise(0.09, 0.09, 5200, 12);
+    tone(2400, 0.06, "triangle", 0.035);
+    later(140, () => { noise(0.05, 0.06, 4200, 10); tone(1900, 0.04, "triangle", 0.025); });
+    // roll down the chute: quick bright metal ticks (no broadband noise / whoosh)
+    [260, 330, 395, 455, 510].forEach((ms, i) => later(ms, () => tone(3100 - i * 180, 0.025, "triangle", 0.02)));
+    later(600, () => tone(180, 0.07, "square", 0.05, -40));
+    later(760, () => { [988, 1319, 1976].forEach((f, i) => later(i * 70, () => tone(f, 0.09, "square", 0.05))); });
+  },
+  /** game start: rising fanfare */
+  gameStart: () => {
+    [523, 659, 784, 1046, 1318].forEach((f, i) => later(i * 85, () => tone(f, 0.1, "square", 0.05)));
+    later(470, () => tone(1568, 0.28, "square", 0.05, 200));
+  },
+  /** change machine: tokens clatter into the tray */
+  dispense: (n = 4) => {
+    for (let i = 0; i < Math.min(n, 12); i += 1) later(i * 110, () => { noise(0.07, 0.07, 4600 + (i % 3) * 500, 10); tone(2100 + (i % 4) * 150, 0.05, "triangle", 0.03); });
+    later(Math.min(n, 12) * 110 + 120, () => hype.jackpot());
+  },
+  jackpot: () => { [784, 988, 1175, 1568].forEach((f, i) => later(i * 60, () => tone(f, 0.08, "square", 0.045))); },
+  /** cabinet attract blip when you walk up */
+  attract: (seed = 0) => {
+    const base = [392, 440, 494, 523, 587][seed % 5];
+    [1, 1.25, 1.5, 2].forEach((m, i) => later(i * 55, () => tone(base * m, 0.05, "square", 0.028)));
+  },
+  remind: () => { tone(880, 0.05, "square", 0.03); later(90, () => tone(1175, 0.07, "square", 0.03)); },
+};
+
+/* -------------------------------------------------------------------------- */
+/* Floor arcade MUSIC bed — quiet chiptune arpeggio ONLY.                     */
+/* NO filtered-noise hum / rumble / wind (removed after Nov 9 playtest).      */
+/* -------------------------------------------------------------------------- */
+type Bed = { gain: GainNode; timer: number; id?: string };
+let floorBed: Bed | null = null;
+
+export function startAmbient() {
+  if (floorBed) return;
+  const a = ac();
+  if (!a) return;
+  const gain = a.createGain();
+  gain.gain.value = 0;
+  gain.gain.linearRampToValueAtTime(arcadeMuted ? 0 : 1, a.currentTime + 1.8);
+  gain.connect(a.destination);
+  // arpeggio loop (i–VI–III–VII in A minor), very quiet — the arcade floor theme
+  const prog = [
+    [220, 262, 330],
+    [175, 220, 262],
+    [262, 330, 392],
+    [196, 247, 294],
+  ];
+  let step = 0;
+  const timer = window.setInterval(() => {
+    if (arcadeMuted || !floorBed) return;
+    const t = a.currentTime;
+    const ch = prog[Math.floor(step / 8) % prog.length];
+    const f = ch[step % 3] * (step % 8 >= 4 ? 2 : 1);
+    const o = a.createOscillator();
+    const g = a.createGain();
+    o.type = step % 2 ? "triangle" : "square";
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.01, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    o.connect(g);
+    g.connect(gain);
+    o.start(t);
+    o.stop(t + 0.18);
+    if (step % 8 === 0) {
+      const b = a.createOscillator();
+      const bg = a.createGain();
+      b.type = "triangle";
+      b.frequency.value = ch[0] / 2;
+      bg.gain.setValueAtTime(0.022, t);
+      bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+      b.connect(bg);
+      bg.connect(gain);
+      b.start(t);
+      b.stop(t + 0.95);
+    }
+    step += 1;
+  }, 190);
+  floorBed = { gain, timer, id: "floor" };
+}
+
+export function stopAmbient() {
+  if (!floorBed) return;
+  window.clearInterval(floorBed.timer);
+  try {
+    floorBed.gain.gain.cancelScheduledValues(ac()?.currentTime || 0);
+    floorBed.gain.disconnect();
+  } catch {
+    /* */
+  }
+  floorBed = null;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Per-cabinet in-game MUSIC — unique hype loops. No rumble/wind/hum noise.   */
+/* Starts on run, fades out when leaving the cabinet back to the floor.       */
+/* -------------------------------------------------------------------------- */
+let gameBed: Bed | null = null;
+
+type Tune = {
+  /** chord roots / arp notes in Hz */
+  prog: number[][];
+  /** ms between arp steps */
+  pace: number;
+  /** lead wave */
+  lead: OscillatorType;
+  /** bass wave */
+  bass: OscillatorType;
+  /** lead volume */
+  leadVol: number;
+  /** bass volume */
+  bassVol: number;
+  /** optional pulse every N steps (hype kick-ish tone, still tonal — not noise) */
+  pulseEvery?: number;
+  pulseFreq?: number;
+};
+
+/** Distinct stay/spend/win vibes per playable cabinet (+ hidden ids for safety). */
+const GAME_TUNES: Record<string, Tune> = {
+  // Unknown Stack — climbing tension, stepwise rise (stack higher → spend to continue)
+  stack: {
+    prog: [
+      [196, 247, 294],
+      [220, 262, 330],
+      [247, 294, 370],
+      [262, 330, 392],
+    ],
+    pace: 160,
+    lead: "square",
+    bass: "triangle",
+    leadVol: 0.016,
+    bassVol: 0.028,
+    pulseEvery: 16,
+    pulseFreq: 98,
+  },
+  // Wormhole Pilot — swirling ascending fifths, urgency through the gates
+  pilot: {
+    prog: [
+      [165, 247, 330],
+      [185, 277, 370],
+      [208, 311, 415],
+      [233, 349, 466],
+    ],
+    pace: 140,
+    lead: "sawtooth",
+    bass: "triangle",
+    leadVol: 0.012,
+    bassVol: 0.024,
+    pulseEvery: 8,
+    pulseFreq: 82,
+  },
+  // Orbit Hop — buoyant bouncing thirds, keep hopping
+  orbit: {
+    prog: [
+      [262, 330, 392],
+      [294, 370, 440],
+      [330, 415, 494],
+      [294, 370, 440],
+    ],
+    pace: 150,
+    lead: "triangle",
+    bass: "square",
+    leadVol: 0.018,
+    bassVol: 0.02,
+    pulseEvery: 4,
+    pulseFreq: 131,
+  },
+  // Beam Drop — pulsing drop tension, grab the prize
+  beam: {
+    prog: [
+      [147, 220, 294],
+      [156, 233, 311],
+      [175, 262, 349],
+      [196, 294, 392],
+    ],
+    pace: 170,
+    lead: "square",
+    bass: "sawtooth",
+    leadVol: 0.014,
+    bassVol: 0.022,
+    pulseEvery: 8,
+    pulseFreq: 73,
+  },
+  // Gravity Flip — flip-flopping major/minor tease, dodge and chase the win
+  flip: {
+    prog: [
+      [220, 277, 330],
+      [233, 294, 349],
+      [247, 311, 370],
+      [262, 330, 392],
+    ],
+    pace: 145,
+    lead: "square",
+    bass: "triangle",
+    leadVol: 0.015,
+    bassVol: 0.026,
+    pulseEvery: 8,
+    pulseFreq: 110,
+  },
+  // hidden / fallbacks (not on floor cabinets, still unique if ever played)
+  runner: {
+    prog: [
+      [130, 196, 262],
+      [146, 220, 293],
+      [164, 246, 328],
+      [174, 261, 349],
+    ],
+    pace: 130,
+    lead: "sawtooth",
+    bass: "square",
+    leadVol: 0.013,
+    bassVol: 0.022,
+    pulseEvery: 4,
+    pulseFreq: 65,
+  },
+  catcher: {
+    prog: [
+      [349, 440, 523],
+      [392, 494, 587],
+      [440, 554, 659],
+      [392, 494, 587],
+    ],
+    pace: 155,
+    lead: "triangle",
+    bass: "triangle",
+    leadVol: 0.017,
+    bassVol: 0.02,
+    pulseEvery: 16,
+    pulseFreq: 175,
+  },
+};
+
+export function startGameMusic(gameId: string) {
+  stopGameMusic(true);
+  stopAmbient(); // floor theme yields to the cabinet
+  const a = ac();
+  if (!a) return;
+  const tune = GAME_TUNES[gameId] || GAME_TUNES.stack;
+  const gain = a.createGain();
+  gain.gain.value = 0;
+  gain.gain.linearRampToValueAtTime(arcadeMuted ? 0 : 1, a.currentTime + 0.6);
+  gain.connect(a.destination);
+  let step = 0;
+  const timer = window.setInterval(() => {
+    if (arcadeMuted || !gameBed || gameBed.id !== gameId) return;
+    const t = a.currentTime;
+    const ch = tune.prog[Math.floor(step / 8) % tune.prog.length];
+    const octave = step % 8 >= 4 ? 2 : 1;
+    const f = ch[step % 3] * octave;
+    // lead arp — builds energy, suggests climb / spend / win
+    const o = a.createOscillator();
+    const g = a.createGain();
+    o.type = tune.lead;
+    o.frequency.value = f;
+    g.gain.setValueAtTime(tune.leadVol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(0.22, tune.pace / 700));
+    o.connect(g);
+    g.connect(gain);
+    o.start(t);
+    o.stop(t + 0.24);
+    // bass on downbeats
+    if (step % 4 === 0) {
+      const b = a.createOscillator();
+      const bg = a.createGain();
+      b.type = tune.bass;
+      b.frequency.value = ch[0] / 2;
+      bg.gain.setValueAtTime(tune.bassVol, t);
+      bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+      b.connect(bg);
+      bg.connect(gain);
+      b.start(t);
+      b.stop(t + 0.6);
+    }
+    // tonal pulse (not noise) — heartbeat of the cabinet
+    if (tune.pulseEvery && step % tune.pulseEvery === 0 && tune.pulseFreq) {
+      const p = a.createOscillator();
+      const pg = a.createGain();
+      p.type = "triangle";
+      p.frequency.value = tune.pulseFreq;
+      pg.gain.setValueAtTime(0.03, t);
+      pg.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+      p.connect(pg);
+      pg.connect(gain);
+      p.start(t);
+      p.stop(t + 0.14);
+    }
+    // every 32 steps a bright "almost there" sparkle — stay / spend nudge
+    if (step % 32 === 24) {
+      [ch[2] * 2, ch[2] * 2.5, ch[2] * 3].forEach((ff, i) => {
+        const s = a.createOscillator();
+        const sg = a.createGain();
+        s.type = "triangle";
+        s.frequency.value = ff;
+        sg.gain.setValueAtTime(0.012, t + i * 0.05);
+        sg.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.05 + 0.18);
+        s.connect(sg);
+        sg.connect(gain);
+        s.start(t + i * 0.05);
+        s.stop(t + i * 0.05 + 0.2);
+      });
+    }
+    step += 1;
+  }, tune.pace);
+  gameBed = { gain, timer, id: gameId };
+}
+
+export function stopGameMusic(immediate = false) {
+  if (!gameBed) return;
+  const bed = gameBed;
+  gameBed = null;
+  window.clearInterval(bed.timer);
+  const a = ac();
+  try {
+    if (a && !immediate) {
+      bed.gain.gain.cancelScheduledValues(a.currentTime);
+      bed.gain.gain.setValueAtTime(bed.gain.gain.value, a.currentTime);
+      bed.gain.gain.linearRampToValueAtTime(0, a.currentTime + 0.35);
+      window.setTimeout(() => {
+        try {
+          bed.gain.disconnect();
+        } catch {
+          /* */
+        }
+      }, 400);
+    } else {
+      bed.gain.disconnect();
+    }
+  } catch {
+    /* */
+  }
+}
+
+/** Call when leaving a cabinet back to the walk-in floor. */
+export function returnToFloorMusic() {
+  stopGameMusic(false);
+  // small delay so the fade doesn't clash with the floor theme kick-in
+  window.setTimeout(() => {
+    if (!gameBed) startAmbient();
+  }, 280);
+}

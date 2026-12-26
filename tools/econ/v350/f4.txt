@@ -1,0 +1,3 @@
+0 3.045 {"bases":{"stack":138,"pilot":27,"orbit":102,"beam":62,"flip":68},"m":1.4,"N":4,"step":5} floor 3.18 Top 4.30/5 Skilled 4.31/5 Average 4.41/5 Casual 4.73/5
+1 2.937 {"bases":{"stack":110,"pilot":28,"orbit":97,"beam":62,"flip":68},"m":1.4,"N":4,"step":5} floor 3.16 Top 4.24/5 Skilled 4.31/5 Average 4.43/5 Casual 4.74/5
+2 2.937 {"bases":{"stack":110,"pilot":28,"orbit":97,"beam":62,"flip":68},"m":1.4,"N":4,"step":5} floor 3.16 Top 4.24/5 Skilled 4.31/5 Average 4.43/5 Casual 4.74/5

@@ -1,0 +1,58 @@
+{
+ "poses": [
+  "both_arms_up",
+  "wave_left",
+  "arms_down",
+  "wave_right"
+ ],
+ "unknowns": {
+  "unknown_1": [
+   "unknown_1__both_arms_up.glb",
+   "unknown_1__wave_left.glb",
+   "unknown_1__arms_down.glb",
+   "unknown_1__wave_right.glb"
+  ],
+  "unk_var_1_cyan": [
+   "unk_var_1_cyan__both_arms_up.glb",
+   "unk_var_1_cyan__wave_left.glb",
+   "unk_var_1_cyan__arms_down.glb",
+   "unk_var_1_cyan__wave_right.glb"
+  ],
+  "unk_var_2_gold": [
+   "unk_var_2_gold__both_arms_up.glb",
+   "unk_var_2_gold__wave_left.glb",
+   "unk_var_2_gold__arms_down.glb",
+   "unk_var_2_gold__wave_right.glb"
+  ],
+  "unk_var_3_pink": [
+   "unk_var_3_pink__both_arms_up.glb",
+   "unk_var_3_pink__wave_left.glb",
+   "unk_var_3_pink__arms_down.glb",
+   "unk_var_3_pink__wave_right.glb"
+  ],
+  "unk_var_4_teal": [
+   "unk_var_4_teal__both_arms_up.glb",
+   "unk_var_4_teal__wave_left.glb",
+   "unk_var_4_teal__arms_down.glb",
+   "unk_var_4_teal__wave_right.glb"
+  ],
+  "unk_var_5_blue": [
+   "unk_var_5_blue__both_arms_up.glb",
+   "unk_var_5_blue__wave_left.glb",
+   "unk_var_5_blue__arms_down.glb",
+   "unk_var_5_blue__wave_right.glb"
+  ],
+  "unk_var_6_silver": [
+   "unk_var_6_silver__both_arms_up.glb",
+   "unk_var_6_silver__wave_left.glb",
+   "unk_var_6_silver__arms_down.glb",
+   "unk_var_6_silver__wave_right.glb"
+  ],
+  "unk_var_7_spring": [
+   "unk_var_7_spring__both_arms_up.glb",
+   "unk_var_7_spring__wave_left.glb",
+   "unk_var_7_spring__arms_down.glb",
+   "unk_var_7_spring__wave_right.glb"
+  ]
+ }
+}

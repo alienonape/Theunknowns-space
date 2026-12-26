@@ -1,0 +1,12 @@
+{
+  "_note": "PROPOSAL ONLY (Nov 10, 2026). Not applied to api/_lib/arcade-rules.mjs or the preview. Sims: tools/econ/fast_grid.mjs, fast_refine.mjs, fast_final.mjs.",
+  "pricePerPlayUsd": 0.25,
+  "ticketsPerPass": 5,
+  "maxTicketsPerRun": 1,
+  "firstTicketLine": { "stack": 35, "pilot": 19, "orbit": 16, "beam": 40, "flip": 80 },
+  "ladder": { "multiplier": 1.25, "scope": "per wallet, all games combined", "reset": "daily (rolling 24h)", "rounding": "round(base * 1.25^k), k = tickets already earned that day" },
+  "pity": { "dryPaidPlays": 10, "rule": "the 10th paid play in a row without a ticket earns 1 ticket; counts on the ladder", "eligibility": "validated, unflagged runs only (recommended)" },
+  "passCapPerWalletPerWeek": 2,
+  "carryOverTickets": true,
+  "supply": { "total": 3333, "playWon": 3000, "reserve": 333, "collabCreditsTotal": 1000, "holderCreditsMax": 3333 }
+}

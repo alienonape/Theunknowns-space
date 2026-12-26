@@ -1,0 +1,1 @@
+{"name":"admin-wallet-build","private":true,"type":"module","dependencies":{"@reown/appkit":"^1.8.24","@reown/appkit-controllers":"^1.8.24","esbuild":"^0.25.12"}}
